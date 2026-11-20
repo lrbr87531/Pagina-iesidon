@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Institución Etnoeducativa de Sidón | Cumbitara, Nariño - Portal Oficial</title>
   <meta name="description" content="Sitio oficial de la Institución Etnoeducativa de Sidón, corregimiento de Sidón, municipio de Cumbitara, Nariño. Educación, paz y progreso en la cuenca del río Patía.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages.css">
-  <!-- <link rel="icon" type="image/png" href="imagenes/escudo3.png"> -->
+  <link rel="icon" type="image/png" href="imagenes/escudo3.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#15613c">
 </head>
@@ -26,7 +29,7 @@
         <span>Municipio de Cumbitara</span>
       </div>
       <div class="top-bar-right">
-        <a href="https://gualcala.siticol.com/9015850958/index.php" target="_blank" rel="noopener noreferrer">
+        <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer">
           <strong>Plataforma SAPRED</strong> (Cód. 9015850958)
         </a>
         <span>•</span>
@@ -39,7 +42,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Ir a la página de inicio">
-       <!-- <img src="imagenes/escudo3.png" alt="Escudo oficial de la Institución Etnoeducativa de Sidón" class="brand-crest" width="66" height="66"> -->
+        <img src="imagenes/escudo3.png" alt="Escudo oficial de la Institución Etnoeducativa de Sidón" class="brand-crest" width="66" height="66">
         <div class="brand-text">
           <span class="brand-title">Institución Etnoeducativa de Sidón</span>
           <span class="brand-subtitle">Corregimiento de Sidón — Cumbitara, Nariño</span>
@@ -118,7 +121,7 @@
         </ul>
 
         <!-- Botón SAPRED -->
-        <a href="https://gualcala.siticol.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn-sapred" title="Acceso al sistema de notas y calificaciones SAPRED">
+        <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn-sapred" title="Acceso al sistema de notas y calificaciones SAPRED">
           <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"/></svg>
           <span>SAPRED</span>
         </a>
@@ -129,25 +132,153 @@
   <!-- Contenido Principal -->
   <main id="contenido-principal">
     
-    <!-- Hero Banner -->
+    <!-- Hero Banner Principal Rediseñado -->
     <section class="hero" aria-label="Presentación principal de la institución">
-      <img src="imagenes/imgcumbitara/sidon.jpg" alt="Vista panorámica del corregimiento de Sidón y su entorno natural" class="hero-background" loading="eager" width="1600" height="900">
-      <div class="hero-overlay"></div>
+      <div class="hero-bg-wrapper">
+        <img src="imagenes/imgcumbitara/sidon.jpg" alt="Vista panorámica del corregimiento de Sidón y su entorno natural" class="hero-background" loading="eager" width="1600" height="900">
+        <div class="hero-overlay"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+      </div>
       
-      <div class="container hero-content">
-        <div class="hero-badge">
-          <span>Consejo Comunitario Menor Sidón • COPDICONC</span>
+      <div class="container hero-container">
+        <div class="hero-grid">
+
+          <!-- Columna Izquierda: Información Principal e Identidad -->
+          <div class="hero-content">
+            <div class="hero-badge-group">
+              <span class="hero-badge">
+                <span class="pulse-indicator" aria-hidden="true"></span>
+                <span>Territorio Étnico • Cumbitara, Nariño</span>
+              </span>
+              <span class="hero-badge hero-badge-tag">
+                <span>Consejo Menor COPDICONC</span>
+              </span>
+            </div>
+
+            <h1 class="hero-title">
+              Institución Etnoeducativa <br>
+              de <span class="hero-gradient-text">Sidón</span>
+            </h1>
+
+            <p class="hero-motto">
+              <span class="hero-motto-quote">“</span>Educación, Paz y Progreso, un compromiso de todos<span class="hero-motto-quote">”</span>
+            </p>
+
+            <p class="hero-description">
+              Formamos niños, jóvenes y líderes con profunda identidad afrodescendiente, arraigo territorial y excelencia humana. Conectando <strong>23 sedes educativas</strong> en la cuenca del río Patía con pedagogías comunitarias, convivencia escolar y formación STEAM.
+            </p>
+
+            <div class="hero-actions">
+              <a href="sedes.html" class="btn btn-gold btn-lg btn-icon-hover">
+                <span>Explorar las 23 Sedes</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </a>
+              <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-lg btn-sapred-hero">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a10.97 10.97 0 01-.25 2.449c-.27 2.012.24 3.96 1.44 5.37C7.62 17.26 9.17 18 11 18c1.83 0 3.38-.74 4.56-2.13 1.2-1.41 1.71-3.358 1.44-5.37a10.97 10.97 0 01-.25-2.449l2.644-1.131a1 1 0 000-1.84l-7-3zM10 4.236l4.636 1.987L10 8.21 5.364 6.223 10 4.236z"/></svg>
+                <span>Acceso a Notas SAPRED</span>
+              </a>
+              <a href="etnohistoria.html" class="btn btn-outline-white btn-lg">
+                <span>Identidad y Saberes</span>
+              </a>
+            </div>
+
+            <!-- Sellos de Respaldo Institucional -->
+            <div class="hero-trust-row">
+              <div class="trust-item">
+                <span class="trust-icon">🏛️</span>
+                <span>Secretaría de Educación de Nariño</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">📜</span>
+                <span>Código SAPRED: 9015850958</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">🏡</span>
+                <span>Residencia Escolar Integral</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Tarjeta Flotante Interactiva de Accesos Clave -->
+          <div class="hero-card-col">
+            <div class="hero-floating-card">
+              
+              <!-- Badge flotante 1: Enfoque Etnoeducativo -->
+              <div class="floating-badge badge-top-right">
+                <span class="badge-icon">✨</span>
+                <div>
+                  <strong>100%</strong>
+                  <small>Etnoeducativo</small>
+                </div>
+              </div>
+
+              <!-- Miniatura de la sede principal -->
+              <div class="hero-card-media">
+                <img src="imagenes/fachada.png" alt="Sede Principal de la Institución Etnoeducativa de Sidón" loading="eager" width="600" height="350">
+                <div class="media-tag">Sede Principal Sidón</div>
+              </div>
+
+              <!-- Enlaces y accesos directos -->
+              <div class="hero-card-body">
+                <h3 class="hero-card-title">Canales y Servicios Clave</h3>
+                <p class="hero-card-desc">Accesos rápidos para estudiantes, docentes y familias del corregimiento:</p>
+                
+                <div class="quick-links-grid">
+                  <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="quick-link-item quick-sapred" title="Consulta de boletines y calificaciones">
+                    <div class="quick-link-icon">📊</div>
+                    <div class="quick-link-text">
+                      <strong>Boletines y Calificaciones</strong>
+                      <span>Plataforma Oficial SAPRED (9015850958)</span>
+                    </div>
+                    <span class="quick-link-arrow">→</span>
+                  </a>
+
+                  <a href="sedes.html" class="quick-link-item" title="Ver las 23 sedes educativas de la I.E. Sidón">
+                    <div class="quick-link-icon">🏫</div>
+                    <div class="quick-link-text">
+                      <strong>Directorio de las 23 Sedes</strong>
+                      <span>Ubicación ribereña, veredas y docentes</span>
+                    </div>
+                    <span class="quick-link-arrow">→</span>
+                  </a>
+
+                  <a href="convivencia-residencia.html" class="quick-link-item" title="Información sobre la residencia escolar">
+                    <div class="quick-link-icon">🏡</div>
+                    <div class="quick-link-text">
+                      <strong>Residencia Escolar 2026</strong>
+                      <span>Hogar formativo, cupos y convivencia</span>
+                    </div>
+                    <span class="quick-link-arrow">→</span>
+                  </a>
+                </div>
+
+                <div class="hero-card-footer">
+                  <span class="footer-call-icon">📞</span>
+                  <span>Línea Directa Rectoría: <a href="tel:3113315750"><strong>311 331 5750</strong></a></span>
+                </div>
+              </div>
+
+              <!-- Badge flotante 2: STEAM y Robótica -->
+              <div class="floating-badge badge-bottom-left">
+                <span class="badge-icon">🤖</span>
+                <div>
+                  <strong>Aulas STEAM</strong>
+                  <small>Robótica y micro:bit</small>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
         </div>
-        <h1 class="hero-title">Institución Etnoeducativa de Sidón</h1>
-        <p class="hero-motto">«Educación, Paz y Progreso, un compromiso de todos»</p>
-        <p class="hero-description">
-          Formamos niños, jóvenes y líderes con identidad afrodescendiente, arraigo territorial y excelencia humana. Conectando 23 sedes educativas en la cuenca del río Patía con pedagogías propias, convivencia y ciencia.
-        </p>
-        <div class="hero-actions">
-          <a href="sedes.html" class="btn btn-gold btn-lg">Conocer las 23 Sedes</a>
-          <a href="etnohistoria.html" class="btn btn-outline-white btn-lg">Identidad y Saberes</a>
-          <a href="https://gualcala.siticol.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-lg">Acceso a Notas SAPRED</a>
-        </div>
+      </div>
+
+      <!-- Divisor orgánico en onda hacia el contenido -->
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="currentColor">
+          <path d="M0,32L48,42.7C96,53,192,75,288,80C384,85,480,75,576,64C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+        </svg>
       </div>
     </section>
 
@@ -553,7 +684,7 @@
             </div>
           </div>
           <div style="margin-top: 1rem;">
-            <a href="https://gualcala.siticol.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" style="width: 100%;">
+            <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gold" style="width: 100%;">
               Ingresar a SAPRED
             </a>
           </div>
