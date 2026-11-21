@@ -9,15 +9,15 @@
 
 :root {
   /* Paleta cromática institucional */
-  --color-green-primary: #15613c;
-  --color-green-dark: #0d3d25;
-  --color-green-light: #1f8f58;
-  --color-green-subtle: #edf7f1;
+  --color-green-primary: #059669;
+  --color-green-dark: #064e3b;
+  --color-green-light: #10b981;
+  --color-green-subtle: #ecfdf5;
   
-  --color-blue-primary: #195383;
-  --color-blue-dark: #0f3352;
-  --color-blue-light: #2579be;
-  --color-blue-subtle: #f0f7fc;
+  --color-blue-primary: #0f52ba;
+  --color-blue-dark: #0a356e;
+  --color-blue-light: #2563eb;
+  --color-blue-subtle: #f0f7ff;
 
   --color-gold-primary: #d97706;
   --color-gold-hover: #b45309;
@@ -100,7 +100,11 @@ html {
 body {
   font-family: var(--font-body);
   color: var(--color-slate-800);
-  background-color: var(--color-slate-50);
+  background-color: #f6f9fc;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(224, 242, 254, 0.45) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(236, 253, 245, 0.35) 0px, transparent 50%);
+  background-attachment: fixed;
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -246,8 +250,9 @@ li {
    CABECERA PRINCIPAL Y NAVEGACIÓN
    ========================================================================== */
 .site-header {
-  background-color: var(--color-white);
-  box-shadow: var(--shadow-md);
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.07);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -260,8 +265,13 @@ li {
   padding: 0.65rem 1rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
+  width: 100%;
+}
+
+.header-inner .brand {
+  margin-right: auto;
 }
 
 .brand {
@@ -505,7 +515,7 @@ li {
 }
 
 .section-green {
-  background: linear-gradient(135deg, var(--color-green-dark), var(--color-green-primary));
+  background: linear-gradient(135deg, #0e4877 0%, #059669 100%);
   color: var(--color-white);
 }
 
@@ -556,10 +566,10 @@ li {
    ========================================================================== */
 .hero {
   position: relative;
-  background-color: #071f13;
+  background: linear-gradient(135deg, #0b2e4f 0%, #155e96 50%, #0d6e49 100%);
   color: var(--color-white);
   overflow: hidden;
-  padding: calc(var(--spacing-3xl) + 1.25rem) 0 calc(var(--spacing-3xl) + 2rem);
+  padding: calc(var(--spacing-3xl) + 1rem) 0 calc(var(--spacing-3xl) + 2.5rem);
   min-height: 640px;
   display: flex;
   align-items: center;
@@ -581,8 +591,8 @@ li {
   height: 100%;
   object-fit: cover;
   object-position: center 38%;
-  opacity: 0.38;
-  filter: saturate(1.15) contrast(1.08) brightness(0.92);
+  opacity: 0.44;
+  filter: saturate(1.2) contrast(1.06) brightness(1.08);
   transform: scale(1.04);
   transition: transform 12s ease;
 }
@@ -595,8 +605,9 @@ li {
   position: absolute;
   inset: 0;
   background: 
-    linear-gradient(135deg, rgba(7, 31, 19, 0.94) 0%, rgba(13, 61, 37, 0.88) 42%, rgba(15, 51, 82, 0.82) 100%),
-    radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.28) 0%, transparent 45%);
+    linear-gradient(135deg, rgba(11, 46, 79, 0.84) 0%, rgba(21, 94, 150, 0.74) 48%, rgba(13, 110, 73, 0.78) 100%),
+    radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.25) 0%, transparent 55%);
   z-index: 1;
 }
 
@@ -610,19 +621,19 @@ li {
 }
 
 .hero-glow-1 {
-  width: 480px;
-  height: 480px;
+  width: 500px;
+  height: 500px;
   top: -120px;
   left: -100px;
-  background: radial-gradient(circle, rgba(31, 143, 88, 0.28) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, transparent 70%);
 }
 
 .hero-glow-2 {
-  width: 520px;
-  height: 520px;
+  width: 540px;
+  height: 540px;
   bottom: -150px;
   right: 5%;
-  background: radial-gradient(circle, rgba(37, 121, 190, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.3) 0%, transparent 70%);
 }
 
 .hero-container {
@@ -984,14 +995,14 @@ li {
 .badge-top-right {
   top: -14px;
   right: -14px;
-  background: linear-gradient(135deg, #15613c 0%, #0d3d25 100%);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
   border-color: rgba(255, 255, 255, 0.3);
 }
 
 .badge-bottom-left {
   bottom: -16px;
   left: -14px;
-  background: linear-gradient(135deg, #195383 0%, #0f3352 100%);
+  background: linear-gradient(135deg, #0f52ba 0%, #0a356e 100%);
   border-color: rgba(255, 255, 255, 0.3);
   animation-delay: -2s;
 }
@@ -1497,6 +1508,16 @@ li {
    RESPONSIVIDAD Y MEDIA QUERIES MOBILE-FIRST
    ========================================================================== */
 @media (max-width: 980px) {
+  .header-inner {
+    justify-content: flex-end;
+    padding: 0.65rem 1rem;
+    min-height: 56px;
+  }
+
+  .header-inner .brand {
+    margin-right: auto;
+  }
+
   .nav-toggle {
     display: flex;
   }
