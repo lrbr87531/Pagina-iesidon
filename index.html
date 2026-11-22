@@ -104,153 +104,180 @@
   <!-- Contenido Principal -->
   <main id="contenido-principal">
     
-    <!-- Hero Banner Principal Rediseñado -->
-    <section class="hero" aria-label="Presentación principal de la institución">
-      <div class="hero-bg-wrapper">
-        <img src="imagenes/imgcumbitara/sidon.jpg" alt="Vista panorámica del corregimiento de Sidón y su entorno natural" class="hero-background" loading="eager" width="1600" height="900">
-        <div class="hero-overlay"></div>
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-      </div>
-      
-      <div class="container hero-container">
-        <div class="hero-grid">
+    <!-- =========================================================================
+         BANNER PRINCIPAL / CARRUSEL INSTITUCIONAL (5 OPCIONES EDITABLES)
+         Para cambiar fotos, títulos, fechas o enlaces, modifique cada bloque de slide abajo.
+         ========================================================================= -->
+    <section class="banner-carousel-section" id="bannerPrincipal" aria-label="Novedades y Anuncios Institucionales">
+      <div class="carousel-container">
+        <div class="carousel-track" id="mainCarouselTrack">
 
-          <!-- Columna Izquierda: Información Principal e Identidad -->
-          <div class="hero-content">
-            <div class="hero-badge-group">
-              <span class="hero-badge">
-                <span class="pulse-indicator" aria-hidden="true"></span>
-                <span>Territorio Étnico • Cumbitara, Nariño</span>
-              </span>
-              <span class="hero-badge hero-badge-tag">
-                <span>Consejo Menor COPDICONC</span>
-              </span>
+          <!-- BANNER 1: LA INSTITUCIÓN -->
+          <article class="carousel-slide active" data-slide-index="0" aria-label="Slide 1 de 5: La Institución">
+            <div class="slide-media">
+              <img src="imagenes/imgcumbitara/sidon.jpg" alt="Vista panorámica de la Institución Etnoeducativa de Sidón" class="slide-img" loading="eager" width="1600" height="900">
+              <div class="slide-overlay"></div>
             </div>
-
-            <h1 class="hero-title">
-              Institución Etnoeducativa <br>
-              de <span class="hero-gradient-text">Sidón</span>
-            </h1>
-
-            <p class="hero-motto">
-              <span class="hero-motto-quote">“</span>Educación, Paz y Progreso, un compromiso de todos<span class="hero-motto-quote">”</span>
-            </p>
-
-            <p class="hero-description">
-              Formamos niños, jóvenes y líderes con profunda identidad afrodescendiente, arraigo territorial y excelencia humana. Conectando <strong>23 sedes educativas</strong> en la cuenca del río Patía con pedagogías comunitarias, convivencia escolar y formación STEAM.
-            </p>
-
-            <div class="hero-actions">
-              <a href="sedes.html" class="btn btn-gold btn-lg btn-icon-hover">
-                <span>Explorar las 23 Sedes</span>
-                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-              </a>
-              <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-lg btn-sapred-hero">
-                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a10.97 10.97 0 01-.25 2.449c-.27 2.012.24 3.96 1.44 5.37C7.62 17.26 9.17 18 11 18c1.83 0 3.38-.74 4.56-2.13 1.2-1.41 1.71-3.358 1.44-5.37a10.97 10.97 0 01-.25-2.449l2.644-1.131a1 1 0 000-1.84l-7-3zM10 4.236l4.636 1.987L10 8.21 5.364 6.223 10 4.236z"/></svg>
-                <span>Acceso a Notas SAPRED</span>
-              </a>
-              <a href="etnohistoria.html" class="btn btn-outline-white btn-lg">
-                <span>Identidad y Saberes</span>
-              </a>
-            </div>
-
-            <!-- Sellos de Respaldo Institucional -->
-            <div class="hero-trust-row">
-              <div class="trust-item">
-                <span class="trust-icon">🏛️</span>
-                <span>Secretaría de Educación de Nariño</span>
-              </div>
-              <div class="trust-item">
-                <span class="trust-icon">📜</span>
-                <span>Código SAPRED: 9015850958</span>
-              </div>
-              <div class="trust-item">
-                <span class="trust-icon">🏡</span>
-                <span>Residencia Escolar Integral</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Columna Derecha: Tarjeta Flotante Interactiva de Accesos Clave -->
-          <div class="hero-card-col">
-            <div class="hero-floating-card">
-              
-              <!-- Badge flotante 1: Enfoque Etnoeducativo -->
-              <div class="floating-badge badge-top-right">
-                <span class="badge-icon">✨</span>
-                <div>
-                  <strong>100%</strong>
-                  <small>Etnoeducativo</small>
+            <div class="container slide-content-wrapper">
+              <div class="slide-content">
+                <span class="slide-badge">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>🏛️ Institución Oficial • Cumbitara, Nariño</span>
+                </span>
+                <h1 class="slide-title">
+                  Institución Etnoeducativa <br>
+                  <span>de Sidón</span>
+                </h1>
+                <p class="slide-quote">«Educación, Paz y Progreso, un compromiso de todos»</p>
+                <p class="slide-desc">
+                  Formamos niños, jóvenes y líderes con profunda identidad afrodescendiente, arraigo territorial y excelencia humana. Conectando <strong>23 sedes educativas</strong> en la cuenca del río Patía con pedagogías comunitarias, convivencia escolar y formación STEAM.
+                </p>
+                <div class="slide-actions">
+                  <a href="sedes.html" class="btn btn-gold btn-lg">Explorar las 23 Sedes</a>
+                  <a href="presentacion.html" class="btn btn-outline-white btn-lg">Nuestra Institución</a>
                 </div>
               </div>
-
-              <!-- Miniatura de la sede principal -->
-              <div class="hero-card-media">
-                <img src="imagenes/fachada.png" alt="Sede Principal de la Institución Etnoeducativa de Sidón" loading="eager" width="600" height="350">
-                <div class="media-tag">Sede Principal Sidón</div>
-              </div>
-
-              <!-- Enlaces y accesos directos -->
-              <div class="hero-card-body">
-                <h3 class="hero-card-title">Canales y Servicios Clave</h3>
-                <p class="hero-card-desc">Accesos rápidos para estudiantes, docentes y familias del corregimiento:</p>
-                
-                <div class="quick-links-grid">
-                  <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="quick-link-item quick-sapred" title="Consulta de boletines y calificaciones">
-                    <div class="quick-link-icon">📊</div>
-                    <div class="quick-link-text">
-                      <strong>Boletines y Calificaciones</strong>
-                      <span>Plataforma Oficial SAPRED (9015850958)</span>
-                    </div>
-                    <span class="quick-link-arrow">→</span>
-                  </a>
-
-                  <a href="sedes.html" class="quick-link-item" title="Ver las 23 sedes educativas de la I.E. Sidón">
-                    <div class="quick-link-icon">🏫</div>
-                    <div class="quick-link-text">
-                      <strong>Directorio de las 23 Sedes</strong>
-                      <span>Ubicación ribereña, veredas y docentes</span>
-                    </div>
-                    <span class="quick-link-arrow">→</span>
-                  </a>
-
-                  <a href="convivencia-residencia.html" class="quick-link-item" title="Información sobre la residencia escolar">
-                    <div class="quick-link-icon">🏡</div>
-                    <div class="quick-link-text">
-                      <strong>Residencia Escolar 2026</strong>
-                      <span>Hogar formativo, cupos y convivencia</span>
-                    </div>
-                    <span class="quick-link-arrow">→</span>
-                  </a>
-                </div>
-
-                <div class="hero-card-footer">
-                  <span class="footer-call-icon">📞</span>
-                  <span>Línea Directa Rectoría: <a href="tel:3113315750"><strong>311 331 5750</strong></a></span>
-                </div>
-              </div>
-
-              <!-- Badge flotante 2: STEAM y Robótica -->
-              <div class="floating-badge badge-bottom-left">
-                <span class="badge-icon">🤖</span>
-                <div>
-                  <strong>Aulas STEAM</strong>
-                  <small>Robótica y micro:bit</small>
-                </div>
-              </div>
-
             </div>
-          </div>
+          </article>
+
+          <!-- BANNER 2: MATRÍCULAS ABIERTAS -->
+          <article class="carousel-slide" data-slide-index="1" aria-label="Slide 2 de 5: Matrículas Abiertas">
+            <div class="slide-media">
+              <img src="imagenes/imgcolegio/ESTUDIA1.jpg" alt="Estudiantes en actividades académicas" class="slide-img" loading="lazy" width="1600" height="900">
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="container slide-content-wrapper">
+              <div class="slide-content">
+                <span class="slide-badge slide-badge-warning">
+                  <span>🎒 Proceso de Admisiones y Matrículas</span>
+                </span>
+                <h2 class="slide-title">
+                  ¡Matrículas Abiertas! <br>
+                  <span>Asegura tu Cupo 2026 - 2027</span>
+                </h2>
+                <p class="slide-quote">Educación pública, gratuita e inclusiva para todo el territorio</p>
+                <p class="slide-desc">
+                  Inscripciones y traslados abiertos para los niveles de Preescolar, Básica Primaria, Secundaria y Media Técnica. Contamos con residencia escolar integral y restaurante comunitario.
+                </p>
+                <div class="slide-actions">
+                  <a href="oferta-educativa.html" class="btn btn-gold btn-lg">Requisitos de Matrícula</a>
+                  <a href="contacto.html" class="btn btn-outline-white btn-lg">Contactar con Rectoría</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BANNER 3: GRADUACIONES 2 Y 3 DE DICIEMBRE -->
+          <article class="carousel-slide" data-slide-index="2" aria-label="Slide 3 de 5: Graduaciones">
+            <div class="slide-media">
+              <img src="imagenes/cursos/GRAD2024.jpg" alt="Ceremonia solemne de graduación de bachilleres" class="slide-img" loading="lazy" width="1600" height="900">
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="container slide-content-wrapper">
+              <div class="slide-content">
+                <span class="slide-badge slide-badge-gold">
+                  <span>🎓 Promoción de Bachilleres 2026</span>
+                </span>
+                <h2 class="slide-title">
+                  Ceremonias de Graduación: <br>
+                  <span>2 y 3 de Diciembre</span>
+                </h2>
+                <p class="slide-quote">Honrando el esfuerzo, constancia y superación de nuestros jóvenes</p>
+                <p class="slide-desc">
+                  Invitamos a toda la comunidad educativa, familias y padrinos a acompañar a nuestros graduandos en sus solemnes actos de proclamación de bachilleres académicos.
+                </p>
+                <div class="slide-actions">
+                  <a href="noticias.html" class="btn btn-gold btn-lg">Ver Cronograma de Grados</a>
+                  <a href="galeria.html" class="btn btn-outline-white btn-lg">Galería Multimedia</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BANNER 4: ENTREGA DE BOLETINES PARA EL 4 DE DICIEMBRE -->
+          <article class="carousel-slide" data-slide-index="3" aria-label="Slide 4 de 5: Entrega de Boletines">
+            <div class="slide-media">
+              <img src="imagenes/imgcolegio/PROFES1.jpg" alt="Reunión de docentes y entrega de informes evaluativos" class="slide-img" loading="lazy" width="1600" height="900">
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="container slide-content-wrapper">
+              <div class="slide-content">
+                <span class="slide-badge slide-badge-info">
+                  <span>📊 Cierre Académico y Calificaciones</span>
+                </span>
+                <h2 class="slide-title">
+                  Entrega de Boletines Finales: <br>
+                  <span>4 de Diciembre</span>
+                </h2>
+                <p class="slide-quote">Informe final de desempeño y balance pedagógico general</p>
+                <p class="slide-desc">
+                  Convocatoria presencial a todos los padres y acudientes en sus respectivas sedes. También puede consultar los informes y notas actualizadas en el sistema oficial SAPRED.
+                </p>
+                <div class="slide-actions">
+                  <a href="https://sanpedro.sapred.com/9015850958/index.php" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-lg">Consultar en SAPRED</a>
+                  <a href="documentos.html" class="btn btn-outline-white btn-lg">Documentos y PEC</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BANNER 5: IZADA DE BANDERA PARA EL PRÓXIMO 23 DE NOVIEMBRE -->
+          <article class="carousel-slide" data-slide-index="4" aria-label="Slide 5 de 5: Izada de Bandera">
+            <div class="slide-media">
+              <img src="imagenes/marcha.jpg" alt="Estudiantes en desfile cívico institucional e izada de bandera" class="slide-img" loading="lazy" width="1600" height="900">
+              <div class="slide-overlay"></div>
+            </div>
+            <div class="container slide-content-wrapper">
+              <div class="slide-content">
+                <span class="slide-badge slide-badge-success">
+                  <span>🇨🇴 Jornada Cívica, Étnica y Cultural</span>
+                </span>
+                <h2 class="slide-title">
+                  Gran Izada de Bandera: <br>
+                  <span>Próximo 23 de Noviembre</span>
+                </h2>
+                <p class="slide-quote">Homenaje a los valores patrios y exaltación del mérito escolar</p>
+                <p class="slide-desc">
+                  Acto cívico especial conmemorando la memoria viva de nuestras comunidades, el respeto a los símbolos patrios y el reconocimiento a los estudiantes más destacados.
+                </p>
+                <div class="slide-actions">
+                  <a href="identidad-institucional.html" class="btn btn-gold btn-lg">Nuestros Símbolos</a>
+                  <a href="etnohistoria.html" class="btn btn-outline-white btn-lg">Saberes Propios</a>
+                </div>
+              </div>
+            </div>
+          </article>
 
         </div>
-      </div>
 
-      <!-- Divisor orgánico en onda hacia el contenido -->
-      <div class="hero-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="currentColor">
-          <path d="M0,32L48,42.7C96,53,192,75,288,80C384,85,480,75,576,64C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
-        </svg>
+        <!-- Controles de Navegación del Carrusel (Flechas Anterior / Siguiente) -->
+        <button class="carousel-btn carousel-prev" id="carouselPrevBtn" aria-label="Ver diapositiva anterior">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="carousel-btn carousel-next" id="carouselNextBtn" aria-label="Ver siguiente diapositiva">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <!-- Barra Inferior de Indicadores y Contador Numérico -->
+        <div class="carousel-ui-bar">
+          <div class="carousel-indicators" id="carouselIndicators" role="tablist" aria-label="Selector de diapositivas">
+            <button class="indicator-dot active" data-slide-to="0" aria-label="Ir a diapositiva 1: La Institución" role="tab" aria-selected="true"></button>
+            <button class="indicator-dot" data-slide-to="1" aria-label="Ir a diapositiva 2: Matrículas Abiertas" role="tab" aria-selected="false"></button>
+            <button class="indicator-dot" data-slide-to="2" aria-label="Ir a diapositiva 3: Graduaciones" role="tab" aria-selected="false"></button>
+            <button class="indicator-dot" data-slide-to="3" aria-label="Ir a diapositiva 4: Entrega de Boletines" role="tab" aria-selected="false"></button>
+            <button class="indicator-dot" data-slide-to="4" aria-label="Ir a diapositiva 5: Izada de Bandera" role="tab" aria-selected="false"></button>
+          </div>
+          <div class="carousel-counter" id="carouselCounter" aria-live="polite">
+            <span class="current-slide-num">01</span> / <span class="total-slides-num">05</span>
+          </div>
+        </div>
+
+        <!-- Divisor orgánico en onda hacia el contenido -->
+        <div class="carousel-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="currentColor">
+            <path d="M0,32L48,42.7C96,53,192,75,288,80C384,85,480,75,576,64C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+          </svg>
+        </div>
       </div>
     </section>
 

@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   highlightActiveNavLink();
   initAccessibilityControls();
   initGlobalSearch();
+  initHeroCarousel();
   registerServiceWorker();
 });
 
@@ -391,4 +392,139 @@ function registerServiceWorker() {
         });
     });
   }
+}
+
+/**
+ * Carrusel Principal de Novedades y Anuncios (5 Slides Interactivos)
+ * Soporta auto-rotación cada 6 segundos, flechas anterior/siguiente,
+ * indicadores clicables, pausa en hover/focus y deslizamiento táctil en móviles.
+ */
+function initHeroCarousel() {
+  const track = document.getElementById('mainCarouselTrack');
+  if (!track) return;
+
+  const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+  const prevBtn = document.getElementById('carouselPrevBtn');
+  const nextBtn = document.getElementById('carouselNextBtn');
+  const dotsContainer = document.getElementById('carouselIndicators');
+  const counterNum = document.querySelector('.current-slide-num');
+
+  if (slides.length === 0) return;
+
+  let currentIndex = 0;
+  let autoTimer = null;
+  const slideDuration = 6000; // 6 segundos por diapositiva
+
+  function showSlide(index) {
+    if (index < 0) index = slides.length - 1;
+    if (index >= slides.length) index = 0;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+      slide.setAttribute('aria-hidden', String(i !== index));
+    });
+
+    if (dotsContainer) {
+      const dots = Array.from(dotsContainer.querySelectorAll('.indicator-dot'));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+        dot.setAttribute('aria-selected', String(i === index));
+      });
+    }
+
+    if (counterNum) {
+      counterNum.textContent = String(index + 1).padStart(2, '0');
+    }
+
+    currentIndex = index;
+  }
+
+  function nextSlide() {
+    showSlide(currentIndex + 1);
+  }
+
+  function prevSlide() {
+    showSlide(currentIndex - 1);
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    autoTimer = setInterval(nextSlide, slideDuration);
+  }
+
+  function stopAutoPlay() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  // Eventos de botones anterior / siguiente
+  prevBtn?.addEventListener('click', () => {
+    prevSlide();
+    startAutoPlay();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    nextSlide();
+    startAutoPlay();
+  });
+
+  // Eventos de puntos indicadores
+  if (dotsContainer) {
+    dotsContainer.addEventListener('click', (e) => {
+      const dot = e.target.closest('.indicator-dot');
+      if (!dot) return;
+      const targetIndex = parseInt(dot.getAttribute('data-slide-to'), 10);
+      if (!isNaN(targetIndex)) {
+        showSlide(targetIndex);
+        startAutoPlay();
+      }
+    });
+  }
+
+  // Pausar auto-play al interactuar con el mouse o teclado
+  const carouselEl = track.closest('.banner-carousel-section');
+  if (carouselEl) {
+    carouselEl.addEventListener('mouseenter', stopAutoPlay);
+    carouselEl.addEventListener('mouseleave', startAutoPlay);
+    carouselEl.addEventListener('focusin', stopAutoPlay);
+    carouselEl.addEventListener('focusout', startAutoPlay);
+
+    // Navegación con teclado (Flechas izquierda / derecha)
+    carouselEl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        prevSlide();
+        startAutoPlay();
+      } else if (e.key === 'ArrowRight') {
+        nextSlide();
+        startAutoPlay();
+      }
+    });
+
+    // Soporte táctil para pantallas móviles
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    carouselEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carouselEl.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const swipeDistance = touchEndX - touchStartX;
+      if (Math.abs(swipeDistance) > 40) {
+        if (swipeDistance > 0) {
+          prevSlide();
+        } else {
+          nextSlide();
+        }
+        startAutoPlay();
+      }
+    }, { passive: true });
+  }
+
+  // Iniciar carrusel
+  showSlide(0);
+  startAutoPlay();
 }
