@@ -258,12 +258,17 @@ function initGlobalSearch() {
       <span>🔍 Buscar</span>
       <span class="search-kbd-shortcut">Ctrl+K</span>
     `;
-    // Insertar antes del botón del menú móvil
-    const navToggle = headerInner.querySelector('.nav-toggle');
-    if (navToggle) {
-      headerInner.insertBefore(searchBtn, navToggle);
+    // Insertar antes del botón SAPRED dentro de la barra de navegación si existe
+    const btnSapred = document.querySelector('.btn-sapred');
+    if (btnSapred && btnSapred.parentNode) {
+      btnSapred.parentNode.insertBefore(searchBtn, btnSapred);
     } else {
-      headerInner.appendChild(searchBtn);
+      const navToggle = headerInner.querySelector('.nav-toggle');
+      if (navToggle) {
+        headerInner.insertBefore(searchBtn, navToggle);
+      } else {
+        headerInner.appendChild(searchBtn);
+      }
     }
   }
 
@@ -395,9 +400,11 @@ function registerServiceWorker() {
 }
 
 /**
- * Carrusel Principal de Novedades y Anuncios (5 Slides Interactivos)
- * Soporta auto-rotación cada 6 segundos, flechas anterior/siguiente,
- * indicadores clicables, pausa en hover/focus y deslizamiento táctil en móviles.
+ * Carrusel Principal de Novedades y Anuncios (5 Slides Interactivos Deslizantes)
+ * Soporta auto-rotación fluida (cada 5 segundos), deslizamiento horizontal real (translateX),
+ * controles de navegación (flechas anterior / siguiente con ciclo continuo),
+ * indicadores clicables sincronizados, contador numérico dinámico (01 / 05),
+ * navegación accesible por teclado (flechas izquierda / derecha) y gestos táctiles (swipe).
  */
 function initHeroCarousel() {
   const track = document.getElementById('mainCarouselTrack');
@@ -413,30 +420,41 @@ function initHeroCarousel() {
 
   let currentIndex = 0;
   let autoTimer = null;
-  const slideDuration = 6000; // 6 segundos por diapositiva
+  const slideDuration = 5000; // 5 segundos por diapositiva
 
   function showSlide(index) {
-    if (index < 0) index = slides.length - 1;
-    if (index >= slides.length) index = 0;
-
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('active', i === index);
-      slide.setAttribute('aria-hidden', String(i !== index));
-    });
-
-    if (dotsContainer) {
-      const dots = Array.from(dotsContainer.querySelectorAll('.indicator-dot'));
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
-        dot.setAttribute('aria-selected', String(i === index));
-      });
-    }
-
-    if (counterNum) {
-      counterNum.textContent = String(index + 1).padStart(2, '0');
+    if (index < 0) {
+      index = slides.length - 1;
+    } else if (index >= slides.length) {
+      index = 0;
     }
 
     currentIndex = index;
+
+    // Desplazamiento horizontal del riel de diapositivas
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    // Actualizar estado de las diapositivas
+    slides.forEach((slide, i) => {
+      const isActive = (i === currentIndex);
+      slide.classList.toggle('active', isActive);
+      slide.setAttribute('aria-hidden', String(!isActive));
+    });
+
+    // Sincronizar puntos indicadores
+    if (dotsContainer) {
+      const dots = Array.from(dotsContainer.querySelectorAll('.indicator-dot'));
+      dots.forEach((dot, i) => {
+        const isActive = (i === currentIndex);
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-selected', String(isActive));
+      });
+    }
+
+    // Actualizar contador numérico (01 / 05)
+    if (counterNum) {
+      counterNum.textContent = String(currentIndex + 1).padStart(2, '0');
+    }
   }
 
   function nextSlide() {
@@ -459,72 +477,86 @@ function initHeroCarousel() {
     }
   }
 
-  // Eventos de botones anterior / siguiente
-  prevBtn?.addEventListener('click', () => {
-    prevSlide();
+  function restartAutoPlay() {
+    stopAutoPlay();
     startAutoPlay();
-  });
+  }
 
-  nextBtn?.addEventListener('click', () => {
-    nextSlide();
-    startAutoPlay();
-  });
+  // Eventos de botones anterior / siguiente
+  if (prevBtn) {
+    prevBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      prevSlide();
+      restartAutoPlay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      nextSlide();
+      restartAutoPlay();
+    });
+  }
 
   // Eventos de puntos indicadores
   if (dotsContainer) {
     dotsContainer.addEventListener('click', (e) => {
       const dot = e.target.closest('.indicator-dot');
       if (!dot) return;
+      e.preventDefault();
       const targetIndex = parseInt(dot.getAttribute('data-slide-to'), 10);
       if (!isNaN(targetIndex)) {
         showSlide(targetIndex);
-        startAutoPlay();
+        restartAutoPlay();
       }
     });
   }
 
-  // Pausar auto-play al interactuar con el mouse o teclado
+  // Pausa suave en hover y reanudación al retirar el cursor
   const carouselEl = track.closest('.banner-carousel-section');
   if (carouselEl) {
     carouselEl.addEventListener('mouseenter', stopAutoPlay);
     carouselEl.addEventListener('mouseleave', startAutoPlay);
-    carouselEl.addEventListener('focusin', stopAutoPlay);
-    carouselEl.addEventListener('focusout', startAutoPlay);
 
     // Navegación con teclado (Flechas izquierda / derecha)
     carouselEl.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
         prevSlide();
-        startAutoPlay();
+        restartAutoPlay();
       } else if (e.key === 'ArrowRight') {
         nextSlide();
-        startAutoPlay();
+        restartAutoPlay();
       }
     });
 
-    // Soporte táctil para pantallas móviles
+    // Soporte táctil para pantallas móviles (Swipe touch)
     let touchStartX = 0;
     let touchEndX = 0;
 
     carouselEl.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
+      if (e.touches && e.touches.length > 0) {
+        touchStartX = e.touches[0].clientX;
+      }
     }, { passive: true });
 
     carouselEl.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      const swipeDistance = touchEndX - touchStartX;
-      if (Math.abs(swipeDistance) > 40) {
-        if (swipeDistance > 0) {
-          prevSlide();
-        } else {
-          nextSlide();
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        touchEndX = e.changedTouches[0].clientX;
+        const swipeDistance = touchEndX - touchStartX;
+        if (Math.abs(swipeDistance) > 40) {
+          if (swipeDistance > 0) {
+            prevSlide(); // Deslizar hacia la derecha -> diapositiva anterior
+          } else {
+            nextSlide(); // Deslizar hacia la izquierda -> diapositiva siguiente
+          }
+          restartAutoPlay();
         }
-        startAutoPlay();
       }
     }, { passive: true });
   }
 
-  // Iniciar carrusel
+  // Iniciar carrusel en la diapositiva 1 e iniciar ciclo automático
   showSlide(0);
   startAutoPlay();
 }
