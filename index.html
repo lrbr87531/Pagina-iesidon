@@ -737,19 +737,31 @@
     }
 
     // 2) Contadores animados en las métricas clave
+    // Formatea un número respetando el separador de miles usado en el HTML
+    // (p. ej. "4.100+" -> miles con punto), para que la animación no pierda el formato.
+    function formatCount(value, thousandsSep) {
+      var s = String(value);
+      if (!thousandsSep) return s;
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, thousandsSep);
+    }
+
     function animateCounter(el) {
       var raw = el.textContent.trim();
-      var match = raw.match(/^([0-9]+)(.*)$/);
+      // Acepta cifras simples ("23"), con separador de miles ("4.100") y sufijos ("+", "%")
+      var match = raw.match(/^([0-9][0-9.]*)(.*)$/);
       if (!match) return;
-      var target = parseInt(match[1], 10);
+      var numText = match[1];
       var suffix = match[2];
+      var sep = numText.indexOf('.') !== -1 ? '.' : '';
+      var target = parseInt(numText.replace(/\./g, ''), 10);
+      if (isNaN(target)) { el.textContent = raw; return; }
       var duration = 1400;
       var start = null;
       function step(ts) {
         if (!start) start = ts;
         var progress = Math.min((ts - start) / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target) + suffix;
+        el.textContent = formatCount(Math.round(eased * target), sep) + suffix;
         if (progress < 1) requestAnimationFrame(step);
       }
       el.textContent = '0' + suffix;
