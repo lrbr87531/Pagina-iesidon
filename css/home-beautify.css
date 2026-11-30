@@ -1,1 +1,346 @@
-/* home-beautify - see repo for full; placeholder will be replaced */
+/* ==========================================================================
+   HOJA DE EMBELLECIMIENTO — PAGINA PRINCIPAL (index.html)
+   Institucion Etnoeducativa de Sidon - Cumbitara, Narino
+   Mejoras visuales: hero con glassmorphism, animaciones de entrada,
+   micro-interacciones en tarjetas, gradientes y detalles culturales.
+   Solo afecta elementos de la pagina de inicio; es 100% complementaria.
+   ACTUALIZACION: Banner mas transparente para lucir las fotos + refinamientos.
+   ========================================================================== */
+
+/* ---------- Animaciones base ---------- */
+@keyframes hb-fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hb-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes hb-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes hb-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes hb-gradient-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* Reveal al hacer scroll (activado por JS con .hb-visible) */
+.hb-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hb-reveal.hb-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Cabecera con linea de acento dorada ---------- */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #facc15, var(--color-green-primary), #facc15, transparent);
+  background-size: 200% 100%;
+  animation: hb-shimmer 6s linear infinite;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   BANNER PRINCIPAL (HERO / CARRUSEL) — mas transparente y foto protagonista
+   ========================================================================== */
+.banner-carousel-section {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(34, 197, 94, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 88% 80%, rgba(250, 204, 21, 0.08) 0%, transparent 45%),
+    #0a2418;
+}
+
+/* Altura compacta: deja ver los contadores animados debajo */
+.carousel-slide {
+  min-height: clamp(220px, 28vh, 300px);
+}
+
+.slide-content-wrapper {
+  padding-top: 1rem;
+  padding-bottom: 3.25rem;
+}
+
+/* Textura sutil de patron cultural sobre las diapositivas */
+.slide-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #fef08a 0px, #fef08a 2px,
+    transparent 2px, transparent 22px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* =====================================================
+   OVERLAY MUCHO MAS TRANSPARENTE
+   ===================================================== */
+.slide-overlay {
+  background: linear-gradient(135deg,
+    rgba(11, 46, 26, 0.22) 0%,
+    rgba(16, 68, 38, 0.10) 50%,
+    rgba(8, 32, 18, 0.18) 100%);
+}
+
+.slide-img {
+  object-fit: cover;
+  animation: hb-slide-breathe 14s ease-in-out infinite alternate;
+}
+
+@keyframes hb-slide-breathe {
+  from { transform: scale(1); }
+  to   { transform: scale(1.04); }
+}
+
+.carousel-slide.active .slide-img {
+  filter: brightness(1.05) saturate(1.08);
+}
+
+/* Contenido del slide con animacion escalonada al activarse */
+.carousel-slide.active .slide-badge  { animation: hb-fade-up 0.7s 0.12s both cubic-bezier(0.22, 1, 0.36, 1); }
+.carousel-slide.active .slide-title  { animation: hb-fade-up 0.7s 0.25s both cubic-bezier(0.22, 1, 0.36, 1); }
+.carousel-slide.active .slide-quote  { animation: hb-fade-up 0.7s 0.38s both cubic-bezier(0.22, 1, 0.36, 1); }
+.carousel-slide.active .slide-desc   { animation: hb-fade-up 0.7s 0.48s both cubic-bezier(0.22, 1, 0.36, 1); }
+.carousel-slide.active .slide-actions{ animation: hb-fade-up 0.7s 0.60s both cubic-bezier(0.22, 1, 0.36, 1); }
+
+.slide-title {
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.slide-title span {
+  background: linear-gradient(120deg, #fef08a, #facc15, #fde68a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slide-quote {
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
+  font-style: italic;
+  opacity: 0.95;
+}
+
+.slide-desc {
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.slide-content {
+  background: rgba(8, 42, 25, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: clamp(1.15rem, 2.2vw, 1.75rem) clamp(1.2rem, 2.4vw, 1.9rem);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.slide-badge {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.slide-actions .btn {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.slide-actions .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* Barra de progreso automatico sobre cada punto indicador activo */
+.indicator-dot {
+  position: relative;
+  overflow: hidden;
+}
+
+.indicator-dot.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(120, 53, 15, 0.45);
+  transform-origin: left center;
+  animation: hb-progress 6s linear forwards;
+}
+
+.carousel-ui-bar {
+  background: rgba(6, 28, 18, 0.55) !important;
+  backdrop-filter: blur(16px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+@media (max-width: 980px) {
+  .hb-floating-decor.dec-2 { display: none; }
+  .hb-floating-decor.dec-1 { top: 8%; right: 5%; font-size: 2.2rem; }
+  .hb-floating-decor.dec-3 { bottom: 20%; right: 6%; font-size: 1.9rem; }
+  .slide-content { padding: 1.2rem 1.3rem; }
+
+  .carousel-slide { min-height: clamp(200px, 26vh, 280px); }
+  .slide-content-wrapper { padding-top: 0.85rem; padding-bottom: 3rem; }
+  .slide-title { font-size: clamp(1.6rem, 5.2vw, 2.05rem); }
+  .slide-desc { margin-bottom: 1.15rem; }
+  .carousel-ui-bar { bottom: 3.5rem; }
+}
+
+/* Pantallas pequenas */
+@media (max-width: 560px) {
+  .carousel-slide { min-height: 210px; }
+  .slide-badge { margin-bottom: 0.55rem; font-size: 0.72rem; }
+  .slide-quote { margin-bottom: 0.45rem; font-size: 0.92rem; }
+  .slide-desc { display: none; }
+  .slide-actions .btn { padding: 0.55rem 1rem; font-size: 0.85rem; }
+  .slide-content {
+    background: rgba(4, 22, 14, 0.42);
+    padding: 1rem 1.1rem;
+  }
+}
+
+/* Decoraciones flotantes */
+.hb-floating-decor {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.45;
+  animation: hb-float 7s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+}
+.hb-floating-decor.dec-1 { top: 12%; right: 8%; font-size: 2.8rem; animation-delay: 0s; }
+.hb-floating-decor.dec-2 { bottom: 28%; left: 6%; font-size: 2.4rem; animation-delay: 1.2s; }
+.hb-floating-decor.dec-3 { bottom: 18%; right: 12%; font-size: 2.1rem; animation-delay: 2.4s; }
+
+/* Stats / contadores */
+.stats-banner {
+  position: relative;
+  overflow: hidden;
+}
+.stats-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(250, 204, 21, 0.08) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: hb-shimmer 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Section green shimmer */
+.section-green {
+  background-size: 200% 200%;
+  animation: hb-gradient-drift 12s ease infinite;
+}
+
+/* Cards hover effects */
+.grid-4 .card,
+.sede-card,
+.doc-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-4 .card:hover,
+.sede-card:hover,
+.doc-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 28px 55px -18px rgba(8, 60, 34, 0.35);
+  border-color: rgba(250, 204, 21, 0.6);
+}
+
+.grid-4 .card::after,
+.sede-card::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 40%;
+  height: 220%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(18deg) translateX(-260%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+
+.grid-4 .card:hover::after,
+.sede-card:hover::after {
+  transform: rotate(18deg) translateX(560%);
+}
+
+.card-image img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .card-image img,
+.sede-card:hover .sede-card-img {
+  transform: scale(1.07);
+}
+
+.sede-card-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sede-badge-number {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  letter-spacing: 0.06em;
+}
+
+.footer-links li a {
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.footer-links li a:hover {
+  padding-left: 8px;
+  color: #facc15 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-reveal,
+  .carousel-slide.active .slide-badge,
+  .carousel-slide.active .slide-title,
+  .carousel-slide.active .slide-quote,
+  .carousel-slide.active .slide-desc,
+  .carousel-slide.active .slide-actions,
+  .slide-img,
+  .hb-floating-decor,
+  .stats-banner::before,
+  .section-green,
+  .slide-title span {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
