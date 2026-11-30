@@ -69,14 +69,14 @@
     #082a19;
 }
 
-/* Altura reducida: el banner ya no ocupa casi toda la pantalla */
+/* Altura muy reducida: banner delgado para que se vean los números/estadísticas */
 .carousel-slide {
-  min-height: clamp(400px, 56vh, 520px);
+  min-height: clamp(320px, 42vh, 410px);
 }
 
 .slide-content-wrapper {
-  padding-top: 2.25rem;
-  padding-bottom: 5.75rem;
+  padding-top: 1.25rem;
+  padding-bottom: 4.25rem;
 }
 
 /* Textura sutil de patrón cultural sobre las diapositivas */
@@ -95,17 +95,17 @@
   mix-blend-mode: overlay;
 }
 
-/* Fondo más claro: overlay menos opaco e imagen más brillante */
+/* Fondo mucho más transparente: overlay casi invisible para lucir la foto */
 .slide-overlay {
   background:
-    linear-gradient(135deg, rgba(11, 46, 26, 0.55) 0%, rgba(16, 68, 38, 0.42) 50%, rgba(8, 32, 18, 0.55) 100%),
-    radial-gradient(circle at 85% 18%, rgba(254, 240, 138, 0.28) 0%, transparent 55%),
-    radial-gradient(circle at 15% 85%, rgba(52, 211, 153, 0.22) 0%, transparent 50%);
+    linear-gradient(135deg, rgba(11, 46, 26, 0.28) 0%, rgba(16, 68, 38, 0.16) 50%, rgba(8, 32, 18, 0.28) 100%),
+    radial-gradient(circle at 85% 18%, rgba(254, 240, 138, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(52, 211, 153, 0.12) 0%, transparent 50%);
 }
 
 /* Imagen con respiración cinematográfica continua */
 .slide-img {
-  filter: saturate(1.15) contrast(1.05) brightness(1.12);
+  filter: saturate(1.12) contrast(1.02) brightness(1.18);
   animation: hb-slide-breathe 12s ease-in-out infinite alternate;
 }
 
@@ -153,17 +153,18 @@
   max-width: 660px;
 }
 
-/* Tarjeta de cristal detrás del texto del hero (glassmorphism) */
+/* Tarjeta de cristal MUY transparente detrás del texto del hero (glassmorphism) */
 .slide-content {
   max-width: 780px;
-  background: rgba(8, 42, 25, 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 42, 25, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-left: 4px solid #facc15;
   border-radius: 22px;
-  padding: clamp(1.25rem, 2.4vw, 1.9rem);
-  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.55);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
 /* Botones del hero con elevación suave */
@@ -212,9 +213,9 @@
   .hb-floating-decor.dec-3 { bottom: 20%; right: 6%; font-size: 1.9rem; }
   .slide-content { padding: 1.25rem; }
 
-  /* Ajustes móviles: banner compacto sin perder legibilidad */
-  .carousel-slide { min-height: clamp(360px, 52vh, 470px); }
-  .slide-content-wrapper { padding-top: 1.75rem; padding-bottom: 4.75rem; }
+  /* Ajustes móviles: banner muy compacto */
+  .carousel-slide { min-height: clamp(300px, 46vh, 400px); }
+  .slide-content-wrapper { padding-top: 1.25rem; padding-bottom: 3.75rem; }
   .slide-title { font-size: clamp(1.55rem, 5.5vw, 1.9rem); }
   .slide-desc { margin-bottom: 1.1rem; }
   .carousel-ui-bar { bottom: 3.25rem; }
@@ -222,10 +223,11 @@
 
 /* Pantallas pequeñas: aún más compacto */
 @media (max-width: 560px) {
-  .carousel-slide { min-height: 420px; }
-  .slide-badge { margin-bottom: 0.85rem; font-size: 0.75rem; }
-  .slide-quote { margin-bottom: 0.55rem; }
-  .slide-actions .btn { padding: 0.6rem 1.1rem; font-size: 0.88rem; }
+  .carousel-slide { min-height: 340px; }
+  .slide-badge { margin-bottom: 0.6rem; font-size: 0.72rem; }
+  .slide-quote { margin-bottom: 0.5rem; font-size: 0.9rem; }
+  .slide-desc { display: none; } /* en móvil se oculta la descripción para ganar altura */
+  .slide-actions .btn { padding: 0.55rem 1rem; font-size: 0.85rem; }
 }
 
 /* ==========================================================================
