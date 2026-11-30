@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/home-beautify.css">
   <link rel="icon" type="image/png" href="imagenes/escudo3.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#165b9c">
@@ -110,6 +111,10 @@
          ========================================================================= -->
     <section class="banner-carousel-section" id="bannerPrincipal" aria-label="Novedades y Anuncios Institucionales">
       <div class="carousel-container">
+        <!-- Decoración cultural flotante (solo visual) -->
+        <span class="hb-floating-decor dec-1" aria-hidden="true">🥁</span>
+        <span class="hb-floating-decor dec-2" aria-hidden="true">✨</span>
+        <span class="hb-floating-decor dec-3" aria-hidden="true">🌿</span>
         <div class="carousel-track" id="mainCarouselTrack">
 
           <!-- BANNER 1: LA INSTITUCIÓN -->
@@ -308,7 +313,7 @@
     <!-- Sección de Bienvenida Institucional -->
     <section class="section section-alt">
       <div class="container">
-        <div class="grid-2" style="align-items: center; gap: 3rem;">
+        <div class="grid-2 hb-reveal" style="align-items: center; gap: 3rem;">
           <div>
             <span class="section-badge">Nuestra Comunidad Educativa</span>
             <h2>Educación de calidad, respeto y transformación territorial</h2>
@@ -347,7 +352,7 @@
     <!-- Pilares de la Transformación Institucional -->
     <section class="section section-subtle">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header hb-reveal">
           <span class="section-badge section-badge-gold">Pilares Institucionales</span>
           <h2>Educación propia, convivencia y futuro</h2>
           <p class="section-lead">
@@ -355,7 +360,7 @@
           </p>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-4 hb-reveal">
           <!-- Pilar 1 -->
           <div class="card">
             <div class="card-image">
@@ -418,7 +423,7 @@
     <!-- Muestra Representativa de Sedes Educativas -->
     <section class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header hb-reveal">
           <span class="section-badge section-badge-blue">Red de Centros Educativos</span>
           <h2>Nuestras 23 Sedes en el Territorio</h2>
           <p class="section-lead">
@@ -426,7 +431,7 @@
           </p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3 hb-reveal">
           <!-- Sede 1 -->
           <div class="sede-card">
             <div class="sede-card-header">
@@ -502,7 +507,7 @@
     <section class="section section-green">
       <div class="container">
         <div class="grid-2" style="align-items: center; gap: 3rem;">
-          <div>
+          <div class="hb-reveal">
             <span class="section-badge" style="background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.3);">Protección y Bienestar</span>
             <h2 style="color: white;">La Residencia Escolar: Un hogar formativo para el territorio</h2>
             <p style="font-size: 1.1rem; opacity: 0.95;">
@@ -537,7 +542,7 @@
     <!-- Documentos Oficiales y Descargas Rápidas -->
     <section class="section section-alt">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header hb-reveal">
           <span class="section-badge section-badge-gold">Transparencia Institucional</span>
           <h2>Documentos Públicos y Proyecto Educativo</h2>
           <p class="section-lead">
@@ -545,7 +550,7 @@
           </p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3 hb-reveal">
           <!-- Documento 1: PEC 2025 -->
           <div class="doc-card">
             <div class="doc-icon-badge doc-icon-pdf">PDF</div>
@@ -705,5 +710,65 @@
   <button class="back-to-top" aria-label="Volver arriba">↑</button>
 
   <script src="js/main.js"></script>
+
+  <!-- =========================================================================
+       SCRIPT DE EMBELLECIMIENTO: animaciones de aparición al hacer scroll
+       y contadores animados en la barra de métricas (solo página principal).
+       Respeta prefers-reduced-motion para accesibilidad.
+       ========================================================================= -->
+  <script>
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1) Animaciones de aparición (reveal on scroll)
+    var revealEls = document.querySelectorAll('.hb-reveal');
+    if (!reduceMotion && 'IntersectionObserver' in window && revealEls.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('hb-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('hb-visible'); });
+    }
+
+    // 2) Contadores animados en las métricas clave
+    function animateCounter(el) {
+      var raw = el.textContent.trim();
+      var match = raw.match(/^([0-9]+)(.*)$/);
+      if (!match) return;
+      var target = parseInt(match[1], 10);
+      var suffix = match[2];
+      var duration = 1400;
+      var start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      el.textContent = '0' + suffix;
+      requestAnimationFrame(step);
+    }
+
+    var counters = document.querySelectorAll('.stat-number');
+    if (!reduceMotion && 'IntersectionObserver' in window && counters.length) {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            cio.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(function (el) { cio.observe(el); });
+    }
+  })();
+  </script>
 </body>
 </html>
