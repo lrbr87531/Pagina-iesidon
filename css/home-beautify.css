@@ -95,8 +95,17 @@
   mix-blend-mode: overlay;
 }
 
+/* Fondo más claro: overlay menos opaco e imagen más brillante */
+.slide-overlay {
+  background:
+    linear-gradient(135deg, rgba(11, 46, 26, 0.55) 0%, rgba(16, 68, 38, 0.42) 50%, rgba(8, 32, 18, 0.55) 100%),
+    radial-gradient(circle at 85% 18%, rgba(254, 240, 138, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(52, 211, 153, 0.22) 0%, transparent 50%);
+}
+
 /* Imagen con respiración cinematográfica continua */
 .slide-img {
+  filter: saturate(1.15) contrast(1.05) brightness(1.12);
   animation: hb-slide-breathe 12s ease-in-out infinite alternate;
 }
 
@@ -147,7 +156,7 @@
 /* Tarjeta de cristal detrás del texto del hero (glassmorphism) */
 .slide-content {
   max-width: 780px;
-  background: rgba(8, 42, 25, 0.35);
+  background: rgba(8, 42, 25, 0.45);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.16);
