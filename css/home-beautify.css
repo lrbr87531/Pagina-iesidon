@@ -72,7 +72,7 @@
 
 /* Altura compacta: deja ver los contadores animados debajo */
 .carousel-slide {
-  min-height: clamp(220px, 28vh, 300px);
+  min-height: clamp(220px, 28vh, 200px);
 }
 
 .slide-content-wrapper {
