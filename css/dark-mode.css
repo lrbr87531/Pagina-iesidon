@@ -250,6 +250,92 @@
   }
 }
 
+/* ---------- Botones: contraste legible en modo oscuro ---------- */
+[data-theme="dark"] .btn-primary {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #042f1a !important;
+  font-weight: 700;
+}
+[data-theme="dark"] .btn-primary:hover {
+  background-color: #34d399;
+  border-color: #34d399;
+  color: #022c16 !important;
+}
+
+[data-theme="dark"] .btn-gold {
+  background-color: #fbbf24;
+  border-color: #fbbf24;
+  color: #422006 !important;
+  font-weight: 700;
+}
+[data-theme="dark"] .btn-gold:hover {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #1c1005 !important;
+}
+
+[data-theme="dark"] .btn-blue {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+[data-theme="dark"] .btn-blue:hover {
+  background-color: #60a5fa;
+  border-color: #60a5fa;
+  color: #0f172a !important;
+}
+
+[data-theme="dark"] .btn-outline-white {
+  background-color: transparent;
+  color: #f8fafc !important;
+  border-color: rgba(248, 250, 252, 0.85);
+}
+[data-theme="dark"] .btn-outline-white:hover {
+  background-color: rgba(248, 250, 252, 0.12);
+  color: #ffffff !important;
+  border-color: #ffffff;
+}
+
+[data-theme="dark"] .btn-outline-dark {
+  background-color: transparent;
+  color: #e2e8f0 !important;
+  border-color: #64748b;
+}
+[data-theme="dark"] .btn-outline-dark:hover {
+  background-color: #1e293b;
+  color: #f8fafc !important;
+  border-color: #94a3b8;
+}
+
+[data-theme="dark"] .btn-sapred {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff !important;
+  border-color: transparent;
+}
+[data-theme="dark"] .btn-sapred:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #0c4a6e !important;
+}
+
+[data-theme="dark"] .slide-actions .btn-primary,
+[data-theme="dark"] .slide-actions a.btn-primary {
+  color: #042f1a !important;
+}
+[data-theme="dark"] .slide-actions .btn-gold,
+[data-theme="dark"] .slide-actions a.btn-gold {
+  color: #422006 !important;
+}
+[data-theme="dark"] .slide-actions .btn-outline-white,
+[data-theme="dark"] .slide-actions a.btn-outline-white {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] a.btn {
+  text-decoration: none;
+}
+
 html.theme-transition,
 html.theme-transition *,
 html.theme-transition *::before,
