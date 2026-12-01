@@ -231,7 +231,7 @@
   .slide-content { padding: 1.2rem 1.3rem; }
 
 */
-  .carousel-slide { min-height: clamp(200px, 26vh, 380px); }
+  .carousel-slide { min-height: clamp(200px, 26vh, 360px); }
   .slide-content-wrapper { padding-top: 0.85rem; padding-bottom: 3rem; }
   .slide-title { font-size: clamp(1.6rem, 5.2vw, 2.05rem); }
   .slide-desc { margin-bottom: 1.15rem; }
