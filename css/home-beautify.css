@@ -230,13 +230,14 @@
   .hb-floating-decor.dec-3 { bottom: 20%; right: 6%; font-size: 1.9rem; }
   .slide-content { padding: 1.2rem 1.3rem; }
 
-  .carousel-slide { min-height: clamp(200px, 26vh, 280px); }
+*/
+  .carousel-slide { min-height: clamp(200px, 26vh, 380px); }
   .slide-content-wrapper { padding-top: 0.85rem; padding-bottom: 3rem; }
   .slide-title { font-size: clamp(1.6rem, 5.2vw, 2.05rem); }
   .slide-desc { margin-bottom: 1.15rem; }
   .carousel-ui-bar { bottom: 0.5rem; }
 }
-*/
+
 /* Pantallas pequenas */
 @media (max-width: 560px) {
   .carousel-slide { min-height: 210px; }
