@@ -252,7 +252,7 @@
 }
 
 /* Decoraciones flotantes */
-.hb-floating-decor {
+/*.hb-floating-decor {
   position: absolute;
   z-index: 3;
   pointer-events: none;
@@ -263,7 +263,7 @@
 .hb-floating-decor.dec-1 { top: 12%; right: 8%; font-size: 2.8rem; animation-delay: 0s; }
 .hb-floating-decor.dec-2 { bottom: 28%; left: 6%; font-size: 2.4rem; animation-delay: 1.2s; }
 .hb-floating-decor.dec-3 { bottom: 18%; right: 12%; font-size: 2.1rem; animation-delay: 2.4s; }
-
+*/
 /* Stats / contadores */
 .stats-banner {
   position: relative;
