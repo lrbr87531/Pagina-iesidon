@@ -213,7 +213,7 @@
   .slide-content-wrapper { padding-top: 0.85rem; padding-bottom: 3rem; }
   .slide-title { font-size: clamp(1.6rem, 5.2vw, 2.05rem); }
   .slide-desc { margin-bottom: 1.15rem; }
-  .carousel-ui-bar { bottom: 3.5rem; }
+  .carousel-ui-bar { bottom: 1.5rem; }
 }
 
 /* Pantallas pequenas */
