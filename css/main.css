@@ -2207,3 +2207,95 @@ body.high-contrast .btn-gold {
   display: flex;
   justify-content: space-between;
 }
+
+
+/* ==========================================================================
+   REDES Y ACCESOS EXTERNOS EN EL PIE DE PAGINA (Drive, YouTube, Facebook)
+   ========================================================================== */
+.footer-social-section {
+  margin-bottom: var(--spacing-2xl);
+  padding: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+}
+
+.footer-social-title {
+  color: var(--color-white);
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.footer-social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  transition: all var(--transition-fast);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer-social-btn svg {
+  flex-shrink: 0;
+}
+
+a[href^="https://drive.google.com"] .footer-social-btn,
+.footer-social-btn[href^="https://drive.google.com"] {
+  background: linear-gradient(135deg, #188038 0%, #34a853 100%);
+}
+
+.footer-social-btn[href^="https://www.youtube.com"] {
+  background: linear-gradient(135deg, #c4302b 0%, #ff0000 100%);
+}
+
+.footer-social-btn[href^="https://www.facebook.com"] {
+  background: linear-gradient(135deg, #1877f2 0%, #0d5fc4 100%);
+}
+
+.footer-social-btn:hover,
+.footer-social-btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  filter: brightness(1.08);
+}
+
+@media (max-width: 540px) {
+  .footer-social-buttons {
+    flex-direction: column;
+  }
+  .footer-social-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   CORRECCIONES MENU MOVIL (celulares): panel por encima de todo el contenido
+   y areas de toque amplias para poder seleccionar las opciones
+   ========================================================================== */
+body > .primary-nav.nav-open,
+body > .primary-nav {
+  z-index: 5000;
+}
+
+body > .primary-nav .nav-link {
+  min-height: 44px;
+}
+
+body > .primary-nav .dropdown-item a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
