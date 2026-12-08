@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNavigation();
   initAccessibleDropdowns();
+  injectFooterSocialLinks();
   initBackToTop();
   highlightActiveNavLink();
   initAccessibilityControls();
@@ -35,17 +36,18 @@ function initMobileNavigation() {
     toggleBtn.setAttribute('aria-expanded', 'true');
     primaryNav.classList.add('nav-open');
     backdrop.classList.add('visible');
-    document.body.style.overflow = 'hidden';
-    
-    const firstLink = primaryNav.querySelector('a');
-    if (firstLink) firstLink.focus();
+
+    // Sacar el nav del header: evita recortes por transform/backdrop-filter
+    // del contenedor padre y problemas de capas al pulsar los enlaces en celular.
+    if (primaryNav.parentElement !== document.body) {
+      document.body.appendChild(primaryNav);
+    }
   }
 
   function closeMenu() {
     toggleBtn.setAttribute('aria-expanded', 'false');
     primaryNav.classList.remove('nav-open');
     backdrop.classList.remove('visible');
-    document.body.style.overflow = '';
     toggleBtn.focus();
   }
 
@@ -63,6 +65,70 @@ function initMobileNavigation() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && primaryNav.classList.contains('nav-open')) {
       closeMenu();
+    }
+  });
+
+  // Al tocar un enlace del menu, cerrarlo en moviles para no dejar el panel encima
+  primaryNav.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (link && window.innerWidth <= 980) {
+      const item = link.closest('.nav-item.has-dropdown');
+      // Si es un enlace real (no el disparador del desplegable), cerrar
+      if (!item || !link.classList.contains('nav-link') || item.classList.contains('dropdown-open') || !link.querySelector('.dropdown-chevron')) {
+        if (link.getAttribute('href') && link.getAttribute('href') !== '#') {
+          closeMenu();
+        }
+      }
+    }
+  });
+}
+
+/**
+ * Sección de redes y accesos externos en el pie de página (todas las páginas):
+ * Google Drive institucional, YouTube y Facebook.
+ */
+function injectFooterSocialLinks() {
+  const SOCIAL_LINKS = [
+    {
+      name: 'Google Drive Institucional',
+      url: 'https://drive.google.com/drive/folders/1l7wkLdT8CH7zdUnAPavoL7cWq1QnS0u4',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8.03 2.5h7.94c.4 0 .77.21.97.56l6.01 10.4c.4.69.45 1.32.45 2.16v.02c-.01 1.3-.68 3.3-3.89 3.3H6.49c-3.21 0-3.88-2-3.89-3.3v-.02c0-.84.05-1.47.45-2.16l6.01-10.4c.2-.35.57-.56.96-.56zm1.56 2.5L5.13 14h3.83l4.46-9H9.59zm4.86 0-4.46 9h8.92l-4.46-9zM6.28 16.5c-.35.6-.28 1.05-.28 1.5 0 .9.44 1.8 1.9 1.8h8.18c1.46 0 1.9-.9 1.9-1.8 0-.45.07-.9-.28-1.5z"/></svg>'
+    },
+    {
+      name: 'Canal de YouTube',
+      url: 'https://www.youtube.com/@I.E.SIDONCUMBITARANARI%C3%91O.',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>'
+    },
+    {
+      name: 'Grupo de Facebook',
+      url: 'https://www.facebook.com/groups/940802767421844?locale=es_LA',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>'
+    }
+  ];
+
+  document.querySelectorAll('.site-footer').forEach((footer) => {
+    if (footer.querySelector('.footer-social-section')) return;
+
+    const container = footer.querySelector('.container') || footer;
+    const section = document.createElement('div');
+    section.className = 'footer-social-section';
+    section.innerHTML = `
+      <h4 class="footer-social-title">🔗 Redes y Recursos Institucionales</h4>
+      <div class="footer-social-buttons">
+        ${SOCIAL_LINKS.map((link) => `
+          <a class="footer-social-btn" href="${link.url}" target="_blank" rel="noopener noreferrer" aria-label="${link.name}">
+            ${link.icon}
+            <span>${link.name}</span>
+          </a>
+        `).join('')}
+      </div>
+    `;
+
+    const footerBottom = container.querySelector('.footer-bottom');
+    if (footerBottom) {
+      container.insertBefore(section, footerBottom);
+    } else {
+      container.appendChild(section);
     }
   });
 }

@@ -5,7 +5,7 @@
  * símbolos institucionales y saberes ancestrales en el río Patía.
  */
 
-const CACHE_NAME = 'iesidon-cache-v4';
+const CACHE_NAME = 'iesidon-cache-v5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
