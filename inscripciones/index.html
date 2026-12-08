@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de preinscripción de estudiantes de la Institución Etnoeducativa de Sidón">
+    <title>Inscripciones | I.E. Sidón</title>
+
+    <link rel="stylesheet" href="../css/inscripciones.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Institución Etnoeducativa de Sidón</h1>
+            <p>Educación, paz y progreso, un compromiso de todos</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+            <h2>Formulario de preinscripción</h2>
+            <p>
+                Bienvenido al proceso de preinscripción de nuestra institución.
+                Complete la información solicitada.
+            </p>
+            <p class="aviso">
+                Este formulario registra una solicitud de preinscripción.
+                No constituye una matrícula oficial.
+            </p>
+        </section>
+
+        <form id="formularioInscripcion">
+
+            <fieldset>
+                <legend>1. Información del estudiante</legend>
+
+                <label for="nombres">Nombres completos *</label>
+                <input type="text" id="nombres" name="nombres" required>
+
+                <label for="apellidos">Apellidos completos *</label>
+                <input type="text" id="apellidos" name="apellidos" required>
+
+                <label for="tipoDocumento">Tipo de documento *</label>
+                <select id="tipoDocumento" name="tipoDocumento" required>
+                    <option value="">Seleccione</option>
+                    <option value="RC">Registro civil</option>
+                    <option value="TI">Tarjeta de identidad</option>
+                    <option value="CC">Cédula de ciudadanía</option>
+                    <option value="PEP">Permiso de protección temporal</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <label for="documento">Número de documento *</label>
+                <input type="text" id="documento" name="documento" required>
+
+                <label for="nacimiento">Fecha de nacimiento *</label>
+                <input type="date" id="nacimiento" name="nacimiento" required>
+
+                <label for="grado">Grado al que aspira *</label>
+                <select id="grado" name="grado" required>
+                    <option value="">Seleccione el grado</option>
+                    <option value="Preescolar">Preescolar</option>
+                    <option value="Primero">Primero</option>
+                    <option value="Segundo">Segundo</option>
+                    <option value="Tercero">Tercero</option>
+                    <option value="Cuarto">Cuarto</option>
+                    <option value="Quinto">Quinto</option>
+                    <option value="Sexto">Sexto</option>
+                    <option value="Séptimo">Séptimo</option>
+                    <option value="Octavo">Octavo</option>
+                    <option value="Noveno">Noveno</option>
+                    <option value="Décimo">Décimo</option>
+                    <option value="Undécimo">Undécimo</option>
+                </select>
+
+                <label for="procedencia">Institución de procedencia</label>
+                <input type="text" id="procedencia" name="procedencia">
+
+                <label for="vereda">Vereda o lugar de residencia</label>
+                <input type="text" id="vereda" name="vereda">
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Información del acudiente</legend>
+
+                <label for="acudiente">Nombre completo del acudiente *</label>
+                <input type="text" id="acudiente" name="acudiente" required>
+
+                <label for="parentesco">Parentesco *</label>
+                <select id="parentesco" name="parentesco" required>
+                    <option value="">Seleccione</option>
+                    <option value="Madre">Madre</option>
+                    <option value="Padre">Padre</option>
+                    <option value="Tutor legal">Tutor legal</option>
+                    <option value="Otro familiar">Otro familiar</option>
+                </select>
+
+                <label for="telefono">Teléfono de contacto *</label>
+                <input type="tel" id="telefono" name="telefono" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo">
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Protección de datos personales</legend>
+
+                <p>
+                    El acudiente declara haber recibido información sobre
+                    el tratamiento de los datos personales del estudiante
+                    y podrá consultar la política de privacidad institucional.
+                </p>
+
+                <label class="aceptacion">
+                    <input type="checkbox" id="autorizacion" required>
+                    Autorizo el tratamiento de los datos personales
+                    conforme a la política de privacidad institucional.
+                </label>
+            </fieldset>
+
+            <button type="submit">Enviar preinscripción</button>
+
+            <p id="mensaje" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>Institución Etnoeducativa de Sidón - Cumbitara, Nariño</p>
+    </footer>
+
+    <script src="../js/inscripciones.js"></script>
+
+</body>
+</html>

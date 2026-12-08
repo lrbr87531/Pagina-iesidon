@@ -1,0 +1,186 @@
+
+/* =====================================
+   INSCRIPCIONES - I.E. SIDÓN
+   Estilos independientes
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6f4;
+    color: #26352d;
+    line-height: 1.6;
+}
+
+.contenedor {
+    width: 92%;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background: #155b3b;
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.encabezado p {
+    margin: 8px 0 0;
+    font-size: 15px;
+}
+
+/* INTRODUCCIÓN */
+
+.introduccion {
+    margin: 30px 0 20px;
+    text-align: center;
+}
+
+.introduccion h2 {
+    color: #155b3b;
+    font-size: 26px;
+}
+
+.aviso {
+    background: #fff5d9;
+    border-left: 4px solid #d69e24;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* FORMULARIO */
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    margin-bottom: 35px;
+}
+
+fieldset {
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+legend {
+    color: #155b3b;
+    font-weight: bold;
+    padding: 0 10px;
+    font-size: 17px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5ce;
+    border-radius: 6px;
+    font-size: 15px;
+    background: #fff;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #23834f;
+    box-shadow: 0 0 0 3px rgba(35,131,79,0.12);
+}
+
+.aceptacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: normal;
+}
+
+.aceptacion input {
+    width: auto;
+    margin-top: 6px;
+}
+
+/* BOTÓN */
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #187344;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #105a33;
+}
+
+button:focus-visible {
+    outline: 3px solid #d69e24;
+    outline-offset: 3px;
+}
+
+/* MENSAJES */
+
+#mensaje {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #155b3b;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 14px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .encabezado h1 {
+        font-size: 21px;
+    }
+
+    .introduccion h2 {
+        font-size: 22px;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+}
