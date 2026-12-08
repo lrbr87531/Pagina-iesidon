@@ -2282,20 +2282,80 @@ a[href^="https://drive.google.com"] .footer-social-btn,
 }
 
 /* ==========================================================================
-   CORRECCIONES MENU MOVIL (celulares): panel por encima de todo el contenido
-   y areas de toque amplias para poder seleccionar las opciones
+   CORRECCIONES MENU MOVIL (celulares): panel por encima de TODO el contenido
+   (incluidos modales con z-index altos) y areas de toque amplias para poder
+   seleccionar las opciones sin que nada las bloquee
    ========================================================================== */
-body > .primary-nav.nav-open,
-body > .primary-nav {
-  z-index: 5000;
-}
+@media (max-width: 980px) {
+  body > .primary-nav,
+  body > .primary-nav.nav-open {
+    position: fixed !important;
+    top: 0;
+    right: -100%;
+    width: 82%;
+    max-width: 380px;
+    height: 100vh;
+    height: 100dvh; /* altura dinamica: evita cortes por barras del navegador movil */
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 2rem 1.5rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain; /* permite deslizar el menu sin bloquear la pagina */
+    transition: right var(--transition-normal);
+    z-index: 100100 !important; /* por encima de lightbox, sedes modal y busqueda global */
+    pointer-events: auto;
+  }
 
-body > .primary-nav .nav-link {
-  min-height: 44px;
-}
+  body > .primary-nav.nav-open {
+    right: 0;
+  }
 
-body > .primary-nav .dropdown-item a {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
+  body > .primary-nav .nav-menu {
+    position: relative;
+    z-index: 1;
+  }
+
+  body > .primary-nav .nav-link {
+    min-height: 44px;
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body > .primary-nav .dropdown-menu {
+    position: relative;
+    z-index: 2;
+    display: none;
+  }
+
+  body > .primary-nav .nav-item.dropdown-open .dropdown-menu {
+    display: block;
+  }
+
+  body > .primary-nav .dropdown-item a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* El boton de apertura siempre accesible sobre el panel */
+  .nav-toggle {
+    z-index: 100101 !important;
+  }
+
+  /* Backdrop por debajo del panel pero sobre el resto */
+  .nav-backdrop {
+    z-index: 100090 !important;
+  }
 }
