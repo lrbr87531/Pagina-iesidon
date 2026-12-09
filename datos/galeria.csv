@@ -1,0 +1,19 @@
+id;orden;activo;imagen;categoria;titulo;pie
+gal-1;1;SI;imagenes/imgcolegio/ESTUDIA1.jpg;escolar;Actos cívicos;Actos cívicos y formación cultural en la sede principal
+gal-2;2;SI;imagenes/imgcolegio/ESTUDIA2.jpg;escolar;Convivencia;Jornadas de diálogo y convivencia estudiantil en Sidón
+gal-3;3;SI;imagenes/imgcolegio/ESTUDIA3.jpg;escolar;Aula;Inclusión y actividades pedagógicas en el aula
+gal-4;4;SI;imagenes/imgcolegio/COLEGIO1.jpg;escolar;Sede principal;Fachada e instalaciones de la sede principal
+gal-5;5;SI;imagenes/imgcolegio/COLEGIO3.jpg;escolar;Polideportivo;Polideportivo cubierto y recreación
+gal-6;6;SI;imagenes/imgcolegio/PROFES1.jpg;escolar;Docentes;Equipo de docentes de la I.E. Sidón
+gal-7;7;SI;imagenes/imgcumbitara/sidon.jpg;territorio;Corregimiento;Vista panorámica del corregimiento de Sidón
+gal-8;8;SI;imagenes/imgcolegio/QUEBRADA1.jpg;territorio;Quebradas;Microcuencas de Cumbitara
+gal-9;9;SI;imagenes/imgcumbitara/imgcum1.jpg;territorio;Montañas;Senderos y montañas cordilleranas
+gal-10;10;SI;imagenes/sedes/bocademares.jpg;sedes;Bocas de Mares;Sede Bocas de Mares
+gal-11;11;SI;imagenes/sedes/sanmartin.jpg;sedes;San Martín;Sede San Martín
+gal-12;12;SI;imagenes/sedes/sanjose.jpg;sedes;San José de Bijao;Sede San José de Bijao
+gal-13;13;SI;imagenes/sedes/puntavargas.jpg;sedes;Punta de Vargas;Sede Punta de Vargas
+gal-14;14;SI;imagenes/sedes/pesqueria.jpg;sedes;Pesquería Bajo;Sede Pesquería Bajo
+gal-15;15;SI;imagenes/sedes/yanazara.jpg;sedes;Yanazara;Sede Yanazara
+gal-16;16;SI;imagenes/cursos/COLEGIO talento tech.jpg;steam;Talento Tech;Talleres de Talento Tech
+gal-17;17;SI;imagenes/cursos/COLEGIO SENATIC.jpg;steam;SENATIC;Capacitación SENATIC en Sidón
+gal-18;18;SI;imagenes/cursos/GRAD2024.jpg;steam;Graduación;Ceremonia de Graduación de Bachilleres
