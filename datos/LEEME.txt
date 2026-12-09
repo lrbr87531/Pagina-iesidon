@@ -1,0 +1,21 @@
+ACTUALIZAR LA PAGINA SIN RECORRER EL CODIGO
+
+La pagina lee estos archivos:
+- datos/banner.csv      -> carrusel de inicio
+- datos/noticias.csv    -> noticias.html
+- datos/galeria.csv     -> galeria.html
+- datos/documentos.csv  -> enlaces PDF y Word de documentos.html
+- datos/enlaces.csv     -> SAPRED, correo y telefono
+
+Como editar:
+1. Descargue RUTAS-EDITABLES-PAGINA-IESIDON.xlsx (se lo entrega el asistente) o abra cada CSV con Excel.
+2. Cambie imagen, titulo, resumen, ruta o enlace. No cambie la columna id.
+3. activo = SI para mostrar, NO para ocultar.
+4. En el banner, el simbolo | parte el titulo en dos lineas.
+5. Guarde como CSV separado por punto y coma, UTF-8, con el mismo nombre.
+6. Suba el CSV a la carpeta datos de este repositorio (reemplace el archivo).
+7. Recargue la pagina con Ctrl+F5.
+
+Para una foto nueva: suba el archivo a la carpeta imagenes y escriba su ruta, por ejemplo imagenes/cursos/foto-nueva.jpg
+
+Categorias de galeria: escolar, territorio, sedes, steam.
