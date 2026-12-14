@@ -1,0 +1,41 @@
+name: Deploy sitio IE Sidón a GitHub Pages
+
+on:
+  # Despliegue automático en cada push a main
+  push:
+    branches:
+      - main
+  # Permite lanzar el despliegue manualmente desde la pestaña Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir sitio estático
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Raíz del repositorio (HTML, css, js, imagenes, datos)
+          path: .
+
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
